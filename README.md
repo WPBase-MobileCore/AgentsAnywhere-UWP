@@ -52,3 +52,10 @@ CheckNetIsolation.exe LoopbackExempt -d '-n=AgentsAnywhere.Mobile_8bryj0aeywnda'
 结果位于项目 `TestResults/`；原生程序写入自己的 `LocalState/native-test-results.json`。Release 不包含测试服务入口。详见 [TEST-REPORT.md](TEST-REPORT.md)。
 
 终端为完整屏幕模拟：SGR 16 / 256 / 真彩色、加粗 / 斜体 / 反显、块状光标、备用屏幕（vim / htop 等全屏应用不污染回滚）、插入 / 删除行列，输出表面支持选中复制，桌面硬件键盘可直接输入；文件编辑 / 上传限 UTF-8 文本，二进制文件可下载或作为会话附件上传，新建对话也支持附件（随 create-and-start 内联提交）。浏览器 OAuth 已实现但尚未用真实官网账号验证。
+
+## 维护与开发者资料
+
+连接 Agents Anywhere 服务并管理设备、项目和会话。
+
+- [贡献指南](CONTRIBUTING.md)
+- [MobileCore 开放 API 与客户端指南](https://github.com/WindowsPhoneBase/MobileCore-Docs-Public)
