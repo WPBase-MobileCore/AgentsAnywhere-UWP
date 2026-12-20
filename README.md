@@ -58,7 +58,7 @@ CheckNetIsolation.exe LoopbackExempt -d '-n=AgentsAnywhere.Mobile_8bryj0aeywnda'
 连接 Agents Anywhere 服务并管理设备、项目和会话。
 
 - [贡献指南](CONTRIBUTING.md)
-- [MobileCore 开放 API 与客户端指南](https://github.com/WindowsPhoneBase/MobileCore-Docs-Public)
+- [MobileCore 开放 API 与客户端指南](https://github.com/WPBase-MobileCore/MobileCore-Docs-Public)
 
 ## 许可证
 
