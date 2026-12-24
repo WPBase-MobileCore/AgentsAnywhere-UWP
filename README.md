@@ -1,6 +1,10 @@
 # Agents Anywhere UWP
 
+[![CI](https://github.com/WPBase-MobileCore/AgentsAnywhere-UWP/actions/workflows/ci.yml/badge.svg)](https://github.com/WPBase-MobileCore/AgentsAnywhere-UWP/actions/workflows/ci.yml)
+
 原生 C# / XAML 客户端，支持 Windows 10 Mobile（最低 14393）和 Windows 桌面。默认连接官方云 https://web.agents-anywhere.com，也支持 HTTPS 自托管服务器。
+
+支持架构为 ARM32、x86 和 x64。当前清单版本为 1.0.0.7；历史安装包与发行记录见 [GitHub Releases](https://github.com/WPBase-MobileCore/AgentsAnywhere-UWP/releases)。
 
 已实现邮箱登录、Windows 凭据保险箱持久化、设备 / 项目 / 会话列表、实时 Timeline、断线 cursor 恢复、审批和输入回复、发送 / 追加 / 打断、模型和权限设置、会话管理、先选设置再建会话的新建对话流程、远程新建项目目录、附件、远程文件以及基础终端。
 
@@ -23,7 +27,7 @@
 & .\scripts\Launch-Phone.ps1 -DeviceOrigin http://192.168.3.159
 ```
 
-当前版本 1.0.0.5。部署脚本会先关闭本应用进程，保留应用数据。适用于当前无需身份验证的 Device Portal；若手机开启 Portal 身份验证，需要补充凭据支持。手机需保持亮屏和 Wi-Fi 连接。脚本使用 curl multipart 兼容旧 Mobile Portal，并绕过系统 HTTP 代理直连设备。PowerShell 7 推荐用于部署。
+当前清单版本为 1.0.0.7。部署脚本会先关闭本应用进程，保留应用数据。适用于当前无需身份验证的 Device Portal；若手机开启 Portal 身份验证，需要补充凭据支持。手机需保持亮屏和 Wi-Fi 连接。脚本使用 curl multipart 兼容旧 Mobile Portal，并绕过系统 HTTP 代理直连设备。PowerShell 7 推荐用于部署。
 
 ## 调试日志
 
@@ -38,6 +42,8 @@
 读取脚本只下载本应用的诊断文件；API 依据 [Microsoft Device Portal 文档](https://learn.microsoft.com/en-us/windows/uwp/debug-test-perf/device-portal-api-core#app-file-explorer)。
 
 ## 验证
+
+GitHub Actions 对 ARM32、x86 和 x64 运行协议测试并生成无签名 APPX，同时检查包架构与最低系统版本。它不替代真机部署、Device Portal 或桌面自测。
 
 协议验证：先在独立进程运行 `python tests/mock_server.py`，再运行 `dotnet run --project tests/ProtocolTests/ProtocolTests.csproj`。
 
@@ -58,6 +64,8 @@ CheckNetIsolation.exe LoopbackExempt -d '-n=AgentsAnywhere.Mobile_8bryj0aeywnda'
 连接 Agents Anywhere 服务并管理设备、项目和会话。
 
 - [贡献指南](CONTRIBUTING.md)
+- [安全报告](SECURITY.md)
+- [变更日志](CHANGELOG.md)
 - [MobileCore 开放 API 与客户端指南](https://github.com/WPBase-MobileCore/MobileCore-Docs-Public)
 
 ## 许可证
