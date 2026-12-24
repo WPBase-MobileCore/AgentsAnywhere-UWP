@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uwp:
+    uses: WPBase-MobileCore/.github/.github/workflows/uwp-ci.yml@8ac6966b172b4ca31c871203d3567fe861ccb272
+    with:
+      project: AgentsAnywhere.Mobile/AgentsAnywhere.Mobile.csproj
+      expected-min-version: 10.0.14393.0
+      architectures: '["ARM", "x86", "x64"]'
+      target-sdk: 10.0.19041.0
+      artifact-name: agents-anywhere
+      test-command: |
+        dotnet add tests/ProtocolTests/ProtocolTests.csproj package Newtonsoft.Json --version 13.0.3
+        if ($LASTEXITCODE -ne 0) { throw 'Protocol test dependency restore failed' }
+        $mock = Start-Process python -ArgumentList 'tests/mock_server.py' -PassThru
+        try {
+          dotnet run --project tests/ProtocolTests/ProtocolTests.csproj
+          if ($LASTEXITCODE -ne 0) { throw 'Protocol tests failed' }
+        } finally {
+          Stop-Process -Id $mock.Id -ErrorAction SilentlyContinue
+        }
