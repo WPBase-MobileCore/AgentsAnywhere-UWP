@@ -45,7 +45,7 @@
 
 GitHub Actions 对 ARM32、x86 和 x64 运行协议测试并生成无签名 APPX，同时检查包架构与最低系统版本。它不替代真机部署、Device Portal 或桌面自测。
 
-协议验证：先在独立进程运行 `python tests/mock_server.py`，再运行 `dotnet run --project tests/ProtocolTests/ProtocolTests.csproj`。
+协议验证：测试工程通过 Newtonsoft.Json 的本地 NuGet HintPath 引用 13.0.3；干净环境先运行 `dotnet add tests/ProtocolTests/ProtocolTests.csproj package Newtonsoft.Json --version 13.0.3` 恢复该包。随后在独立进程运行 `python tests/mock_server.py`，再运行 `dotnet run --project tests/ProtocolTests/ProtocolTests.csproj`。
 
 原生验证：仅 Debug 构建支持 `scripts/Launch-Desktop.ps1 -Arguments '--self-test'`。若应用已运行，需先关闭本项目应用。合成服务仅监听 127.0.0.1:18743，不执行真实 Agent 或 shell。UWP 桌面测试需要临时为本包添加 loopback 豁免，测试后移除：
 
