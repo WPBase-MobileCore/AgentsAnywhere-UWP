@@ -70,7 +70,7 @@ CheckNetIsolation.exe LoopbackExempt -d '-n=AgentsAnywhere.Mobile_8bryj0aeywnda'
 
 ## 许可证
 
-本项目原创代码及项目文档采用 MIT 许可证。第三方代码、依赖、二进制、素材及商标仍按各自条款处理。对第三方组件的许可、版权声明或提供对应源码的义务继续适用。
+本项目原创代码及项目文档采用 MIT + NO CLAUDE License（MITNC-1.0），仅适用于项目版权持有人有权重新授权的内容。它属于源码可见许可证，不是 OSI 认可的开源许可证。此前已按 MIT 等许可证发布的版本仍适用当时的授权。第三方代码、依赖、二进制、素材及商标仍按各自条款处理。对第三方组件的许可、版权声明或提供对应源码的义务继续适用。
 
-- [MIT 许可证](LICENSE)
+- [MITNC-1.0 许可证](LICENSE)
 - [现有第三方许可声明](AgentsAnywhere.Mobile/THIRD-PARTY-NOTICES.txt)
